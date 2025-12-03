@@ -1,11 +1,19 @@
 // 注: process.env.XX是Vercel的环境变量，配置方式见：https://docs.tangly1024.com/article/how-to-config-notion-next#c4768010ae7d44609b744e79e2f9959a
 
 const BLOG = {
+  // === Notion Database Integration (Official API) ===
+  // Set USE_NOTION_DATABASE to true to switch from page-based to database-based content source
+  USE_NOTION_DATABASE: process.env.USE_NOTION_DATABASE === 'true' || false,
+  NOTION_DATABASE_ID: process.env.NOTION_DATABASE_ID || '', // Your Notion database ID when using official API
+  NOTION_TOKEN: process.env.NOTION_TOKEN || '', // Notion integration token (required when USE_NOTION_DATABASE is true)
+
+  // === Legacy Notion Page Integration (Unofficial API) ===
   API_BASE_URL: process.env.API_BASE_URL || 'https://www.notion.so/api/v3', // API默认请求地址,可以配置成自己的地址例如：https://[xxxxx].notion.site/api/v3
   // Important page_id！！！Duplicate Template from  https://tanghh.notion.site/02ab3b8678004aa69e9e415905ef32a5
   NOTION_PAGE_ID:
     process.env.NOTION_PAGE_ID ||
     '02ab3b8678004aa69e9e415905ef32a5,en:7c1d570661754c8fbc568e00a01fd70e',
+  
   THEME: process.env.NEXT_PUBLIC_THEME || 'heo', // 当前主题，在themes文件夹下可找到所有支持的主题；主题名称就是文件夹名，例如 example,fukasawa,gitbook,heo,hexo,landing,matery,medium,next,nobelium,plog,simple
   LANG: process.env.NEXT_PUBLIC_LANG || 'zh-CN', // e.g 'zh-CN','en-US'  see /lib/lang.js for more.
   SINCE: process.env.NEXT_PUBLIC_SINCE || 2021, // e.g if leave this empty, current year will be used.
