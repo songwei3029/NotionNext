@@ -34,6 +34,71 @@ You can set up your personal website in just a few minutes. Here is the link to 
 
 A static blog system built with NextJS and Notion API, deployed on Vercel. Designed for Notion and all creators.
 
+## 🆕 Notion Database Integration (Official API)
+
+NotionNext now supports using Notion's Official API to read content directly from a Notion database! This provides a more stable and structured data access method.
+
+### Quick Start
+
+1. **Create a Notion Integration**
+   - Visit [Notion Integrations](https://www.notion.so/my-integrations)
+   - Click "New integration" to create a new integration
+   - Copy the "Internal Integration Token" (format: `secret_xxxx...`)
+
+2. **Share Database with Integration**
+   - Open your Notion database (e.g., https://www.notion.so/29e41bfb303381c2b0eff26f5c73e7dd)
+   - Click "..." in the top right → "Add connections" → Select your integration
+
+3. **Configure Environment Variables**
+   Set in Vercel or local `.env` file:
+   ```bash
+   USE_NOTION_DATABASE=true
+   NOTION_DATABASE_ID=29e41bfb303381c2b0eff26f5c73e7dd
+   NOTION_TOKEN=secret_your_integration_token_here
+   ```
+
+### Database Schema Requirements
+
+Your Notion database should contain the following properties (fields):
+
+| Property | Type | Description |
+|----------|------|-------------|
+| title | Title | Article/page title |
+| type | Select | Content type: Post, Page, Menu, SubMenu, Notice, Config |
+| status | Select | Publication status: Published, Draft, Invisible |
+| slug | Text | URL path (must be unique) |
+| date | Date | Publication date |
+| category | Select | Category |
+| tags | Multi-select | Tags |
+| summary | Text | Excerpt/description |
+| icon | Text | Cover image URL (optional) |
+| password | Text | Content password protection (optional) |
+
+### Content Types
+
+- **Post**: Blog posts, displayed on home page and archive
+- **Page**: Standalone pages, like "About" page
+- **Menu**: Navigation menu items
+- **SubMenu**: Sub-menu items (linked to parent menu via category field matching parent's title)
+- **Notice**: Announcements (shows the latest one)
+- **Config**: Configuration items (title as key, summary as value)
+
+### Advantages
+
+✅ Uses Notion's Official API for better stability  
+✅ Structured data, easy to manage and query  
+✅ Supports all Notion block types  
+✅ Automatic duplicate slug detection (with warnings)  
+✅ 60-300 second server-side cache to reduce API calls  
+✅ Fully compatible with existing UI and themes  
+
+### Migration Guide
+
+If you want to migrate from page-based to database mode:
+1. Create a new Notion database
+2. Add required properties following the schema above
+3. Migrate your existing content to the database
+4. Set environment variables and redeploy
 
 ## Preview
 

@@ -36,6 +36,72 @@ Notion是一个能让效率暴涨的生产力引擎，可以帮你书写文档�
 
 支持多种部署方案
 
+## 🆕 Notion Database Integration (官方 API)
+
+NotionNext 现在支持使用 Notion 官方 API 直接从 Notion 数据库读取内容！这提供了更稳定、更结构化的数据访问方式。
+
+### 快速开始
+
+1. **创建 Notion Integration**
+   - 访问 [Notion Integrations](https://www.notion.so/my-integrations)
+   - 点击 "New integration" 创建新的集成
+   - 复制 "Internal Integration Token"（格式为 `secret_xxxx...`）
+
+2. **分享数据库给 Integration**
+   - 打开你的 Notion 数据库（例如：https://www.notion.so/29e41bfb303381c2b0eff26f5c73e7dd）
+   - 点击右上角 "..." → "Add connections" → 选择你创建的 Integration
+
+3. **配置环境变量**
+   在 Vercel 或本地 `.env` 文件中设置：
+   ```bash
+   USE_NOTION_DATABASE=true
+   NOTION_DATABASE_ID=29e41bfb303381c2b0eff26f5c73e7dd
+   NOTION_TOKEN=secret_your_integration_token_here
+   ```
+
+### 数据库结构要求
+
+你的 Notion 数据库需要包含以下属性（字段）：
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| title | Title | 文章/页面标题 |
+| type | Select | 内容类型：Post, Page, Menu, SubMenu, Notice, Config |
+| status | Select | 发布状态：Published, Draft, Invisible |
+| slug | Text | URL 路径（必须唯一） |
+| date | Date | 发布日期 |
+| category | Select | 分类 |
+| tags | Multi-select | 标签 |
+| summary | Text | 摘要/描述 |
+| icon | Text | 封面图片 URL（可选） |
+| password | Text | 内容密码保护（可选） |
+
+### 内容类型说明
+
+- **Post**: 博客文章，会在首页和归档中显示
+- **Page**: 独立页面，如"关于"页面
+- **Menu**: 导航菜单项
+- **SubMenu**: 子菜单项（通过 category 字段关联父菜单的 title）
+- **Notice**: 公告（显示最新的一条）
+- **Config**: 配置项（title 为键，summary 为值）
+
+### 优势
+
+✅ 使用 Notion 官方 API，更稳定可靠  
+✅ 结构化数据，易于管理和查询  
+✅ 支持所有 Notion 块类型  
+✅ 自动去重检测（slug 重复警告）  
+✅ 60-300秒服务端缓存，减少 API 调用  
+✅ 保持现有 UI 和主题完全兼容  
+
+### 迁移指南
+
+如果你想从旧的页面模式迁移到数据库模式：
+1. 创建一个新的 Notion 数据库
+2. 按照上述结构添加所需属性
+3. 将现有内容迁移到数据库中
+4. 设置环境变量并重新部署
+
 ## 预览效果
 
 在线演示：[https://preview.tangly1024.com/](https://preview.tangly1024.com/) ，点击左下角挂件可以切换主题，没找到喜欢的主题？[贡献](/CONTRIBUTING.md)一个吧~
